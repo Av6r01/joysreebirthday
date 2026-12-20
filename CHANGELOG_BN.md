@@ -17,3 +17,8 @@
 - Muted autoplay is requested; the first page interaction requests play + sound. Explicit Play and speaker controls remain available when browser policy blocks autoplay.
 - Kept the direct YouTube fallback link. Uploaded local audio still takes precedence over the YouTube link.
 - Kept the speaker control visible on mobile.
+
+
+## Footer credit update
+
+সব public page-এর একেবারে নিচে `a little gift from Avro Roy` credit যোগ করা হয়েছে। এটি shared Footer component-এ আছে, তাই Home, Album এবং Letter page-এ একইভাবে দেখা যাবে।
