@@ -221,7 +221,7 @@ export const defaultVideos: VideoItem[] = [
   },
   {
     "id": "video-01",
-    "caption": "একটি portrait memory",
+    "caption": "একটি সুন্দর স্মৃতি",
     "alt": "জন্মদিনের অ্যালবামের একটি নীরব portrait video",
     "src": "/media/videos/web-ready/video-01_Snapchat-1139145450.mp4",
     "posterSrc": "/media/videos/posters/video-01_poster.jpg"
@@ -242,7 +242,7 @@ export const defaultVideos: VideoItem[] = [
   },
   {
     "id": "video-07",
-    "caption": "একটি portrait memory",
+    "caption": "একটি সুন্দর স্মৃতি",
     "alt": "জন্মদিনের অ্যালবামের একটি নীরব portrait video",
     "src": "/media/videos/web-ready/video-07_Snapchat-789792299.mp4",
     "posterSrc": "/media/videos/posters/video-07_poster.jpg"

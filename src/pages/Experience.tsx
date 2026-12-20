@@ -18,7 +18,7 @@ import { useGift } from '../context/GiftContext';
 
 export function Experience() {
   const { gift, ready } = useGift();
-  if (!ready) return <div className="loading-screen"><span>✳</span><p>জন্মদিনের আয়োজন প্রস্তুত হচ্ছে…</p></div>;
+  if (!ready) return <div className="loading-screen"><span>✳</span><p>Getting the birthday surprise ready…</p></div>;
   return (
     <div className={`app-shell theme-${gift.theme}`}>
       <CurtainIntro />

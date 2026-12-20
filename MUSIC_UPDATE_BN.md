@@ -1,31 +1,25 @@
-# Website-wide YouTube Music Integration
+# Local MP3 soundtrack update
 
-## Configured soundtrack
+## Included soundtrack
 
-`https://youtu.be/x5jfluo1_Yc?si=a7jp0mA2hnewaW_X`
-
-The URL is configured in `src/data/defaultGift.ts`. Playback uses YouTube's privacy-enhanced embed (`youtube-nocookie.com`); the site does not download or rehost the song.
-
-## Where the player appears
-
-- One shared music player is mounted at the app level after the gift configuration is ready.
-- The same player remains mounted on the home page (`/`), Album (`/album`) and Letter (`/letter`).
-- Route navigation does not unmount or recreate the player iframe, so normal in-site navigation does not restart the soundtrack.
-- The editor route (`/edit`) does not show or start the public music player.
-- The floating player and YouTube panel use the site's existing responsive styling. The mobile layout keeps the speaker control visible.
+- Track: `Reha — Vanshh`
+- Source file: user-supplied `Reha - Vanshh (Official Lyric Visualizer).mp3`
+- Website path: `public/audio/reha-vanshh.mp3`
+- Duration: approximately 3 minutes 45 seconds
+- Format: MP3, 44.1 kHz, stereo
 
 ## Playback behavior
 
-- The embedded player requests muted autoplay when the visitor opens a public page.
-- The first pointer or keyboard interaction outside the music widget sends both play and unmute commands. If the browser or YouTube does not accept that request, the visitor can use the Play and speaker controls.
-- Native YouTube controls and a direct YouTube fallback link remain available.
-- Closing the embedded panel pauses playback. Reopening it loads the embed again.
-- A locally uploaded audio file takes priority over the YouTube URL; clearing that local audio returns to the configured YouTube song.
+- The audio is served by the birthday website itself. No YouTube embed, YouTube video player, or external watch page is used.
+- A single `MusicPlayer` is mounted globally for the public Home, Album, and Letter routes, so route changes do not recreate the audio element.
+- The player attempts muted autoplay on page load, then enables sound after the visitor's first interaction.
+- Play/Pause and mute/unmute controls are available on desktop and mobile. The mobile layout keeps both controls visible and removes the timer to avoid crowding.
+- A custom audio upload made in the editor takes priority. Removing that custom file restores the bundled Reha soundtrack.
 
-## Browser restriction
+## Deployment package export
 
-Audible autoplay before a user gesture cannot be guaranteed by a website. This implementation requests muted autoplay first, then requests sound after interaction and exposes explicit controls. Browser settings, data-saving modes, region/network restrictions, or YouTube embedding permissions may still block playback.
+The editor's deployment ZIP now includes the built-in `audio/` directory when the bundled track is selected. Copy that directory into `public/` along with the other exported assets.
 
-## Verification boundary
+## Browser limitation
 
-Archive integrity, source syntax transpilation, relative-import checks, and website-wide player placement can be checked offline. A full Vite production build and live YouTube playback require a complete dependency install and browser/network test. Those are not marked as passed unless actually run.
+Audible autoplay without a user gesture cannot be guaranteed. The browser may begin the track muted; the first tap/click enables sound. If even muted autoplay is blocked, the visitor can tap Play.

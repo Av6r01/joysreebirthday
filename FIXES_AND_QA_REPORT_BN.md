@@ -67,10 +67,13 @@ npm run preview
 এরপর `/`, `/album` এবং `/letter` desktop ও mobile browser-এ পরীক্ষা করতে হবে। `/edit` শুধু development mode-এ available; production build-এ এটি ইচ্ছাকৃতভাবে বন্ধ। এই ZIP পরিবর্তন করে তৈরি করা হয়েছে, GitHub repository বা Vercel deployment নিজে থেকে পরিবর্তন করা হয়নি।
 
 
-## সর্বশেষ music autoplay update
+## সর্বশেষ local music ও language update
 
-- User-supplied YouTube video `x5jfluo1_Yc` experience page প্রস্তুত হলেই iframe-এ load হয়।
-- `autoplay=1&mute=1` দিয়ে muted autoplay চেষ্টা করা হয়; প্রথম tap/click/key interaction বাইরে হলে unmute command পাঠানো হয়।
-- Fixed player-এর speaker, Play/Pause, close এবং direct YouTube fallback control রয়েছে।
-- Browser-এর autoplay policy bypass করা হয় না। Audible autoplay user gesture-এর আগে সব browser-এ guarantee করা যায় না।
-- সর্বশেষ pass-এ ৩১টি TS/TSX file TypeScript transpile syntax check-এ ০ error, CSS parse-এ ০ error, ৩৪ image integrity check ও ৮ MP4 decode check passed। পূর্ণ typecheck/Vite production build/live playback এখনো network/dependency ও browser test ছাড়া unverified।
+- Supplied Reha — Vanshh MP3 `public/audio/reha-vanshh.mp3`-এ bundle করা হয়েছে।
+- Visitor-facing YouTube iframe, embed panel ও YouTube open link সরানো হয়েছে।
+- Home, Album ও Letter route-এ একই local audio player থাকবে; route navigation-এ track restart হওয়ার কথা নয়।
+- Muted autoplay request, first interaction-এ sound enable, Play/Pause এবং Sound control রয়েছে।
+- Mobile view-তে Play ও Sound button দুটোই visible; player width ছোট screen-এ fit করে।
+- Default track editor export ZIP-এ `audio/` folder-সহ include হয়। Custom uploaded audio default track-কে replace করতে পারে।
+- Non-caption UI copy-তে English ও natural Banglish ব্যবহার করা হয়েছে; photo/video captions এবং birthday letter/greetings বাংলায় রাখা হয়েছে।
+- Source syntax, archive, media reference ও production build-এর ফল আলাদাভাবে `WEB_READY_QA_BN.md`-এ উল্লেখ করা হয়েছে।

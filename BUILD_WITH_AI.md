@@ -24,7 +24,7 @@ Required quality:
 - Every visible control must work.
 - Keep all page content data-driven and editable through /edit.
 - Do not break the media export workflow.
-- Keep the supplied YouTube soundtrack on muted autoplay when the experience loads. On the visitor’s first page interaction, request unmute; always keep a visible speaker and Play/Pause fallback. Never try to bypass browser autoplay restrictions.
+- Keep the supplied local MP3 soundtrack at `public/audio/` on muted autoplay when the experience loads. On the visitor’s first page interaction, request unmute; always keep visible Sound and Play/Pause controls. Do not add a YouTube iframe or external video player. Never try to bypass browser autoplay restrictions.
 - Support keyboard focus, semantic buttons/links, image alt text and prefers-reduced-motion.
 - Avoid excessive particle effects, scroll hijacking, flashing and long blocking intros.
 - Use responsive layouts for 320px mobile screens through large desktop.

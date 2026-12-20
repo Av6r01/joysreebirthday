@@ -62,6 +62,11 @@ export async function downloadDeploymentPackage(gift: GiftConfig) {
     } else {
       throw new Error('The selected soundtrack is missing from browser storage. Export stopped.');
     }
+  } else if (gift.audioSrc?.startsWith('/audio/')) {
+    const response = await fetch(gift.audioSrc);
+    if (!response.ok) throw new Error(`Could not include bundled soundtrack: ${gift.audioSrc} (HTTP ${response.status})`);
+    zip.file(gift.audioSrc.slice(1), await response.blob());
+    exported.audioSrc = gift.audioSrc;
   } else if (gift.audioSrc) {
     exported.audioSrc = gift.audioSrc;
   }
@@ -72,12 +77,13 @@ export async function downloadDeploymentPackage(gift: GiftConfig) {
 1. Extract this ZIP.
 2. Copy gift-config.json into your project's public/ folder.
 3. Copy the complete media/ folder into your project's public/ folder.
-4. Keep the same file names and folder paths.
-5. Run npm install, then npm run build.
-6. Deploy the project folder to Vercel or another static host.
+4. If an audio/ folder is included, copy it into public/ as well.
+5. Keep the same file names and folder paths.
+6. Run npm install, then npm run build.
+7. Deploy the project folder to Vercel or another static host.
 
-The public website reads /gift-config.json and /media/* at runtime.
-This export includes the selected photos, all configured videos and their posters, the highlight reel and its poster, plus any uploaded audio.
+The public website reads /gift-config.json, /media/* and /audio/* at runtime.
+This export includes the selected photos, all configured videos and their posters, the highlight reel and its poster, plus the selected soundtrack.
 Do not upload private photos or music unless you have permission to publish them.
 `);
   const blob = await zip.generateAsync({ type: 'blob' });

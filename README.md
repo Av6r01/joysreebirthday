@@ -1,46 +1,37 @@
 # Joyshree Birthday Studio
 
-React 19 + TypeScript + Vite দিয়ে তৈরি বাংলা birthday website। এই ZIP-এ project root সরাসরি রাখা হয়েছে, তাই extract করার পর `package.json`, `src/`, `public/` এবং `vercel.json` একই folder-এ পাবে।
+A Vite + React birthday experience prepared for Vercel deployment.
 
-## Run locally
+## Included
 
-Node.js 22 ব্যবহার করো। PowerShell-এ extracted project folder খুলে:
+- 17th birthday experience for Joyshree.
+- Bengali birthday messages and photo/video captions.
+- English and natural Banglish navigation, helper text and UI controls.
+- Six-page scrapbook with Bangla, English and Banglish message layers.
+- Optimized WebP photo collection, MP4 memories, posters and highlight reel.
+- Local Reha — Vanshh MP3 soundtrack at `public/audio/reha-vanshh.mp3`.
+- A compact shared music player across Home, Album and Letter pages.
+- Footer credit: `a little gift from Avro Roy`.
 
-```powershell
+## Music behavior
+
+The soundtrack is bundled with the website; no YouTube iframe is used. The site requests muted autoplay, then tries to enable sound after the visitor's first interaction. Play/Pause and Sound controls remain available, including on mobile. Audible autoplay before a visitor gesture is restricted by modern browsers.
+
+## Development
+
+```bash
 npm ci
-npm run dev
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-Local URL সাধারণত `http://localhost:5173/`।
+## Vercel
 
-## Website content
-
-- Fixed birthday age: 17 years. Existing saved 16-year-old copy is migrated to 17 when the site opens.
-- Six interactive scrapbook notes with Bangla, English and Banglish, working next/previous controls, page dots, keyboard paging and mobile swipe.
-
-- Bengali birthday greeting, opening note, full letter and timeline.
-- ২৬টি optimized WebP photo.
-- ৭টি H.264 MP4 portrait video, ৭টি poster এবং ১টি silent highlight reel.
-- Cake interaction, short messages, themes, lightbox and motion effects.
-- `/album` and `/letter` subpages.
-- Development-only local editor at `/edit`.
-
-All web-ready media files used by the website are already under `public/media/`. Original files and storyboards are deliberately excluded from this deploy-focused ZIP.
-
-## Vercel deployment
-
-This project is configured for Vercel in `vercel.json`:
-
+- Framework: Vite
+- Root: `./`
 - Install: `npm ci`
 - Build: `npm run build`
-- Output: `dist`
-- SPA rewrites for client-side routes.
+- Output directory: `dist`
 
-For complete GitHub/Vercel steps, read [DEPLOY_BN.md](./DEPLOY_BN.md). For Windows setup, read [START_HERE_BN.md](./START_HERE_BN.md).
-
-## QA honesty
-
-Source and media-path checks, 34 image-integrity checks, and full decode checks for all 8 MP4 files passed. npm registry access timed out in the build environment, so a clean `npm ci`, full TypeScript build, Vite production build, and real-browser visual test could not be completed there. Do not treat this package as a prebuilt `dist` website. Vercel will build it after the source is pushed to the connected GitHub repository.
-
-
-**Music:** The YouTube soundtrack loads automatically and requests muted autoplay. The first tap/click/key interaction outside the player asks to enable sound; the speaker icon can also turn sound on/off. Browser restrictions may still require a Play press.
+The `public/` directory is copied into the production build, including `audio/` and `media/`.

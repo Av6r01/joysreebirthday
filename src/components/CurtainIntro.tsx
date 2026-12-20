@@ -32,9 +32,9 @@ export function CurtainIntro() {
   };
   return <AnimatePresence>
     {visible && <motion.div className="curtain-intro" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55 }}>
-      <div className="theatre-frame"><span className="theatre-label">তোমার জন্য জন্মদিনের আয়োজন</span><motion.div className="curtain curtain-left" animate={{ x: '-104%' }} transition={{ delay: .35, duration: 1.4, ease: [0.76, 0, 0.24, 1] }} /><motion.div className="curtain curtain-right" animate={{ x: '104%' }} transition={{ delay: .35, duration: 1.4, ease: [0.76, 0, 0.24, 1] }} />
-        <div className="curtain-copy"><span className="eyebrow">{gift.eyebrow}</span><p className="curtain-script">আজকের দিনটি তোমার</p><h1>স্বাগতম<br /><em>{gift.recipient}</em><br />জন্মদিনের আয়োজনে।</h1><div className="curtain-countdown">{getCountdown(gift.birthday)}</div><button type="button" className="curtain-open" onClick={open}>আয়োজনটি দেখো <ArrowRight size={16} /></button><small><Sparkles size={11} /> অনেক শুভকামনাসহ</small></div>
-        <button type="button" className="curtain-skip" onClick={open}>ভেতরে যাও</button><div className="curtain-bottom">তুমি প্রস্তুত হলে শুরু করো · {new Date().getFullYear()}</div>
+      <div className="theatre-frame"><span className="theatre-label">A LITTLE BIRTHDAY SURPRISE</span><motion.div className="curtain curtain-left" animate={{ x: '-104%' }} transition={{ delay: .35, duration: 1.4, ease: [0.76, 0, 0.24, 1] }} /><motion.div className="curtain curtain-right" animate={{ x: '104%' }} transition={{ delay: .35, duration: 1.4, ease: [0.76, 0, 0.24, 1] }} />
+        <div className="curtain-copy"><span className="eyebrow">{gift.eyebrow}</span><p className="curtain-script">Ajker din ta tomar</p><h1>স্বাগতম<br /><em>{gift.recipient}</em><br />জন্মদিনের আয়োজনে।</h1><div className="curtain-countdown">{getCountdown(gift.birthday)}</div><button type="button" className="curtain-open" onClick={open}>Enter the surprise <ArrowRight size={16} /></button><small><Sparkles size={11} /> Made with warm wishes</small></div>
+        <button type="button" className="curtain-skip" onClick={open}>Skip intro</button><div className="curtain-bottom">Ready when you are · {new Date().getFullYear()}</div>
       </div>
     </motion.div>}
   </AnimatePresence>;

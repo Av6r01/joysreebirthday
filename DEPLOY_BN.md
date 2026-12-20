@@ -66,6 +66,6 @@ npm run preview
 `/edit` route development-only; production recipient-facing website-এ editor route ইচ্ছাকৃতভাবে প্রকাশ করা হয় না।
 
 
-### YouTube soundtrack and autoplay
+### Local soundtrack and autoplay
 
-The supplied YouTube soundtrack loads automatically when the recipient-facing birthday experience is ready. It requests muted autoplay first. The first tap/click/key interaction outside the music widget asks the player to enable sound, and the speaker button provides a manual sound control. Play/Pause is available in the floating player. If the browser blocks muted autoplay too, press Play. Audible autoplay cannot be forced before a user gesture by website code. See `MUSIC_UPDATE_BN.md` and `AUTOPLAY_BN.md`.
+The supplied Reha — Vanshh MP3 is bundled at `public/audio/reha-vanshh.mp3`; no YouTube iframe or external video panel is used. The same compact player stays mounted across Home, Album and Letter. It requests muted autoplay first, then enables sound after the visitor's first tap/click/key interaction. Play/Pause and Sound controls remain visible on mobile. Audible autoplay cannot be forced before a user gesture. See `MUSIC_UPDATE_BN.md` and `AUTOPLAY_BN.md`.

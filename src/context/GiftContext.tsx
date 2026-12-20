@@ -86,9 +86,9 @@ function cleanConfig(value: Partial<GiftConfig> | null): GiftConfig {
     closingTitle: copy(source.closingTitle, defaultGift.closingTitle),
     closingText: copy(source.closingText, defaultGift.closingText),
     closingSignature: copy(source.closingSignature, defaultGift.closingSignature),
-    musicTitle: copy(source.musicTitle === 'ঐচ্ছিক জন্মদিনের সুর' ? defaultGift.musicTitle : source.musicTitle, defaultGift.musicTitle),
-    musicArtist: copy(source.musicArtist === 'নিজের অনুমোদিত অডিও যোগ করো' ? defaultGift.musicArtist : source.musicArtist, defaultGift.musicArtist),
-    youtubeUrl: typeof source.youtubeUrl === 'string' && source.youtubeUrl.trim() ? source.youtubeUrl : defaultGift.youtubeUrl,
+    musicTitle: copy(source.musicTitle === 'ঐচ্ছিক জন্মদিনের সুর' || source.musicTitle === 'তোমার জন্য একটি গান' ? defaultGift.musicTitle : source.musicTitle, defaultGift.musicTitle),
+    musicArtist: copy(source.musicArtist === 'নিজের অনুমোদিত অডিও যোগ করো' || source.musicArtist === 'YouTube soundtrack' ? defaultGift.musicArtist : source.musicArtist, defaultGift.musicArtist),
+    audioSrc: typeof source.audioSrc === 'string' && source.audioSrc.trim() ? source.audioSrc : defaultGift.audioSrc,
     reasons: Array.isArray(source.reasons) ? source.reasons.map((item, index) => copy(item, defaultGift.reasons[index % defaultGift.reasons.length])) : defaultGift.reasons,
     nicknames: Array.isArray(source.nicknames) ? source.nicknames.map((item, index) => copy(item, defaultGift.nicknames[index % defaultGift.nicknames.length])) : defaultGift.nicknames,
     chatMessages: Array.isArray(source.chatMessages) ? source.chatMessages.map((item, index) => copy(item, defaultGift.chatMessages[index % defaultGift.chatMessages.length])) : defaultGift.chatMessages,
@@ -185,7 +185,7 @@ export function GiftProvider({ children }: { children: ReactNode }) {
       const id = `photo-${crypto.randomUUID()}`;
       try {
         await saveMedia({ id, blob: file, fileName: file.name, mediaType: file.type });
-        additions.push({ id, caption: file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '), alt: `A birthday memory: ${file.name}`, mediaType: file.type, fileName: file.name });
+        additions.push({ id, caption: 'স্মৃতির ছবি', alt: `A birthday memory: ${file.name}`, mediaType: file.type, fileName: file.name });
       } catch {
         skipped += 1;
       }
@@ -214,7 +214,7 @@ export function GiftProvider({ children }: { children: ReactNode }) {
 
   const clearAudio = useCallback(async () => {
     if (gift.audioId) await removeMedia(gift.audioId);
-    setGift(current => ({ ...current, audioId: undefined, audioSrc: undefined }));
+    setGift(current => ({ ...current, audioId: undefined, audioSrc: defaultGift.audioSrc, musicTitle: defaultGift.musicTitle, musicArtist: defaultGift.musicArtist }));
   }, [gift.audioId]);
 
   const value = useMemo(() => ({ gift, updateGift, updateReason, updateMemory, addPhotos, removePhoto, setAudio, clearAudio, mediaUrls, ready }), [gift, updateGift, updateReason, updateMemory, addPhotos, removePhoto, setAudio, clearAudio, mediaUrls, ready]);

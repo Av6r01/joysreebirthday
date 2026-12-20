@@ -103,9 +103,9 @@ export function Cake() {
           <div className="cake-top"><span>✦</span><span>✧</span><span>✦</span></div><div className="cake-layer layer-one" /><div className="cake-layer layer-two" /><div className="cake-plate" />
         </div>
         <motion.p className="wish-note" key={blown ? 'after' : 'before'} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{blown ? 'তোমার নতুন বছর আনন্দে ভরে উঠুক।' : 'চোখ বন্ধ করে একটি সুন্দর ইচ্ছে করো।'}</motion.p>
-        {blown ? <button type="button" className="primary-button wish-button" onClick={resetWish}>আবার একটি ইচ্ছে করো <span>✧</span></button> : <>
-          <button type="button" className="primary-button wish-button" onClick={celebrateWish}>মোমবাতি নিভিয়ে দাও <span>✧</span></button>
-          <button type="button" className="mic-wish-button" onClick={() => void startMicrophone()} disabled={micStarting}>{micStarting ? <Mic size={15} /> : micStatus === 'listening' ? <MicOff size={15} /> : <Mic size={15} />}{micStarting ? 'অনুমতি নেওয়া হচ্ছে…' : micStatus === 'listening' ? 'মাইক্রোফোন বন্ধ করো' : 'মাইক্রোফোনে ফুঁ দাও'}</button>
+        {blown ? <button type="button" className="primary-button wish-button" onClick={resetWish}>Make another wish <span>✧</span></button> : <>
+          <button type="button" className="primary-button wish-button" onClick={celebrateWish}>Blow out the candles <span>✧</span></button>
+          <button type="button" className="mic-wish-button" onClick={() => void startMicrophone()} disabled={micStarting}>{micStarting ? <Mic size={15} /> : micStatus === 'listening' ? <MicOff size={15} /> : <Mic size={15} />}{micStarting ? 'Requesting permission…' : micStatus === 'listening' ? 'Stop microphone' : 'Blow into your mic'}</button>
         </>}
         {micMessage && <p className={`mic-message ${micStatus === 'error' || micStatus === 'unavailable' ? 'is-warning' : ''}`}>{micMessage}</p>}
       </div>

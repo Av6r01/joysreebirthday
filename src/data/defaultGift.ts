@@ -21,12 +21,12 @@ export const defaultGift: GiftConfig = {
   memoryIntroTitle: 'কিছু পুরোনো মুহূর্তের কথা',
   memoryIntro: 'এই আয়োজন সাজাতে গিয়ে কয়েকটি পুরোনো ছবি ও পরিচিত মুহূর্ত চোখে পড়ল। সময়ের সঙ্গে অনেক কিছু বদলায়, নতুন অভিজ্ঞতা যোগ হয়, আর পুরোনো ছবিগুলো কোনো একটি সময়ের ছোট্ট স্মারক হয়ে থাকে। তাই জন্মদিনের শুভেচ্ছার পাশাপাশি সেগুলোর জন্যও এখানে সামান্য জায়গা রাখা হলো। এরপরের অংশটা তোমার আজকের দিন এবং আগামী দিনের আনন্দ নিয়েই।',
   notes: [
-    { label: 'NOTE 01 · নতুন শুরু', title: 'নতুন শুরু, নতুন সম্ভাবনা', text: 'আরেকটি বছর মানে নিজের পছন্দ, স্বপ্ন আর আগ্রহকে আরও ভালোভাবে চিনে নেওয়ার নতুন সুযোগ। সবকিছু একদিনে নিখুঁত হতে হবে না। ছোট ছোট চেষ্টা, শেখা আর এগিয়ে যাওয়াই একসময় সুন্দর গল্প তৈরি করে।', english: 'A new chapter, a little more courage, and room to grow.', banglish: 'Notun bochor, notun shopno. Nijer pace-e egiye jao.', sticker: '✳' },
-    { label: 'NOTE 02 · ছোট্ট আনন্দ', title: 'ছোট ছোট আনন্দ', text: 'প্রিয় গান, হঠাৎ পাওয়া হাসি, পছন্দের খাবার কিংবা কাছের মানুষদের সঙ্গে কিছুটা সময়—সাধারণ মুহূর্তের মধ্যেই অনেক আনন্দ লুকিয়ে থাকে। ব্যস্ততার মাঝেও এই ছোট সুখগুলোকে জায়গা দিও।', english: 'Notice the little joys. They often become the best memories.', banglish: 'Choto choto khushigulo mon khule enjoy koro.', sticker: '✦' },
-    { label: 'NOTE 03 · নিজের পথ', title: 'নিজের পথ, নিজের গতি', text: 'তোমার পছন্দ, ভাবনা আর স্বপ্ন একান্তই তোমার। অন্য কারও সঙ্গে নিজের পথ মাপার দরকার নেই। নতুন কিছু শেখো, নিজের শক্তিগুলো চিনে নাও, আর সিদ্ধান্ত নেওয়ার সময় নিজের কণ্ঠকেও গুরুত্ব দাও।', english: 'Your journey is yours. Grow at your own pace.', banglish: 'Onno karo sathe compare koro na, nijer moto thako.', sticker: '❋' },
-    { label: 'NOTE 04 · স্মৃতির পাতা', title: 'স্মৃতির পাতায়', text: 'কিছু ছবি অনেক কথা না বলেও একটি সময়কে মনে করিয়ে দেয়। কখনো একটি হাসি, কখনো সাধারণ কোনো দিন, কখনো পরিচিত একটি দৃশ্য—সব মিলিয়েই তৈরি হয় স্মৃতি। পুরোনো মুহূর্তগুলো সুন্দর থাকুক, আর সামনে যোগ হোক নতুন গল্প।', english: 'Old photographs, familiar smiles, and stories worth keeping.', banglish: 'Purono chhobi dekhe hasho, notun memory-o banao.', sticker: '☼' },
-    { label: 'NOTE 05 · নিজের যত্ন', title: 'নিজের যত্নও জরুরি', text: 'নিজের যত্ন নেওয়া বাড়তি কোনো কাজ নয়, প্রতিদিনের প্রয়োজন। পর্যাপ্ত বিশ্রাম নাও, নিজের মনের কথা শোনো, দরকার হলে “না” বলো, আর প্রয়োজনে সাহায্য চাইতে দ্বিধা কোরো না। ভালো থাকার জন্য নিজের সীমারেখাকেও সম্মান করতে হয়।', english: 'Rest, breathe, and be as kind to yourself as you are to others.', banglish: 'Nijer care nio, mon kharap hole ektu break nao.', sticker: '✦' },
-    { label: 'NOTE 06 · আগামীর কথা', title: 'আগামীর জন্য শুভকামনা', text: 'সামনের দিনগুলোতে নতুন শেখা, সৃজনশীলতা, বন্ধুত্ব, পরিবার আর পছন্দের কাজের জন্য সুন্দর সময় আসুক। পরিকল্পনা বদলাতে পারে, পথও বদলাতে পারে—তবু নিজের ওপর বিশ্বাস রেখে এগিয়ে যেও। তোমার জন্য রইল অনেক আন্তরিক শুভকামনা।', english: 'Keep learning, keep dreaming, and keep being wonderfully you.', banglish: 'Shopno dekho, chesta koro, ar nijer upor bishash rekho.', sticker: '✧' }
+    { label: 'NOTE 01 · নতুন শুরু', title: 'নতুন শুরু, নতুন সম্ভাবনা', text: 'আরেকটি বছর মানে নিজের পছন্দ, স্বপ্ন আর আগ্রহকে আরও ভালোভাবে চিনে নেওয়ার নতুন সুযোগ। সবকিছু একদিনে নিখুঁত হতে হবে না। ছোট ছোট চেষ্টা, শেখা আর এগিয়ে যাওয়াই একসময় সুন্দর গল্প তৈরি করে।', english: 'A new chapter, a little more courage, and room to grow.', banglish: 'Notun bochor, notun shopno. Nijer moto kore egiye jao.', sticker: '✳' },
+    { label: 'NOTE 02 · ছোট্ট আনন্দ', title: 'ছোট ছোট আনন্দ', text: 'প্রিয় গান, হঠাৎ পাওয়া হাসি, পছন্দের খাবার কিংবা কাছের মানুষদের সঙ্গে কিছুটা সময়—সাধারণ মুহূর্তের মধ্যেই অনেক আনন্দ লুকিয়ে থাকে। ব্যস্ততার মাঝেও এই ছোট সুখগুলোকে জায়গা দিও।', english: 'Notice the little joys. They often become the best memories.', banglish: 'Chhoto chhoto khushigulo mon khule enjoy koro.', sticker: '✦' },
+    { label: 'NOTE 03 · নিজের পথ', title: 'নিজের পথ, নিজের গতি', text: 'তোমার পছন্দ, ভাবনা আর স্বপ্ন একান্তই তোমার। অন্য কারও সঙ্গে নিজের পথ মাপার দরকার নেই। নতুন কিছু শেখো, নিজের শক্তিগুলো চিনে নাও, আর সিদ্ধান্ত নেওয়ার সময় নিজের কণ্ঠকেও গুরুত্ব দাও।', english: 'Your journey is yours. Grow at your own pace.', banglish: 'Onner sathe nijeke compare koro na. Nijer pace-e cholo.', sticker: '❋' },
+    { label: 'NOTE 04 · স্মৃতির পাতা', title: 'স্মৃতির পাতায়', text: 'কিছু ছবি অনেক কথা না বলেও একটি সময়কে মনে করিয়ে দেয়। কখনো একটি হাসি, কখনো সাধারণ কোনো দিন, কখনো পরিচিত একটি দৃশ্য—সব মিলিয়েই তৈরি হয় স্মৃতি। পুরোনো মুহূর্তগুলো সুন্দর থাকুক, আর সামনে যোগ হোক নতুন গল্প।', english: 'Old photographs, familiar smiles, and stories worth keeping.', banglish: 'Purono chhobi dekhe ektu hasho, ar notun memories banao.', sticker: '☼' },
+    { label: 'NOTE 05 · নিজের যত্ন', title: 'নিজের যত্নও জরুরি', text: 'নিজের যত্ন নেওয়া বাড়তি কোনো কাজ নয়, প্রতিদিনের প্রয়োজন। পর্যাপ্ত বিশ্রাম নাও, নিজের মনের কথা শোনো, দরকার হলে “না” বলো, আর প্রয়োজনে সাহায্য চাইতে দ্বিধা কোরো না। ভালো থাকার জন্য নিজের সীমারেখাকেও সম্মান করতে হয়।', english: 'Rest, breathe, and be as kind to yourself as you are to others.', banglish: 'Nijer care nio. Mon kharap hole break nite bhulo na.', sticker: '✦' },
+    { label: 'NOTE 06 · আগামীর কথা', title: 'আগামীর জন্য শুভকামনা', text: 'সামনের দিনগুলোতে নতুন শেখা, সৃজনশীলতা, বন্ধুত্ব, পরিবার আর পছন্দের কাজের জন্য সুন্দর সময় আসুক। পরিকল্পনা বদলাতে পারে, পথও বদলাতে পারে—তবু নিজের ওপর বিশ্বাস রেখে এগিয়ে যেও। তোমার জন্য রইল অনেক আন্তরিক শুভকামনা।', english: 'Keep learning, keep dreaming, and keep being wonderfully you.', banglish: 'Shopno dekho, cheshta chaliye jao, nijer upor bishash rekho.', sticker: '✧' }
   ],
 
   letterTitle: 'তোমার জন্য একটি ছোট্ট চিঠি',
@@ -70,7 +70,7 @@ export const defaultGift: GiftConfig = {
   highlightReelSrc: defaultHighlightReelSrc,
   highlightReelPoster: defaultHighlightReelPoster,
   theme: 'rose',
-  musicTitle: 'তোমার জন্য একটি গান',
-  musicArtist: 'YouTube soundtrack',
-  youtubeUrl: 'https://youtu.be/x5jfluo1_Yc?si=a7jp0mA2hnewaW_X'
+  musicTitle: 'Reha',
+  musicArtist: 'Vanshh · Official Lyric Visualizer',
+  audioSrc: '/audio/reha-vanshh.mp3'
 };

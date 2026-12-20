@@ -90,7 +90,7 @@ The new implementation combines the strongest patterns from the repo and both li
 - The nested exported HTML contains Next.js streamed payloads and hashed bundles rather than the original source components.
 - Live browser observations represent the inspected state and viewport; they do not prove every hidden state or every control path works perfectly.
 
-This paragraph records the limitations of the historical reference archive, not the final deployment package. The current web-ready package includes the selected optimized site photos/videos under `public/media/` and uses the site owner-supplied YouTube soundtrack URL. It does not rehost or bundle a copyrighted copy of the YouTube song.
+This paragraph records the limitations of the historical reference archive, not the final deployment package. The current web-ready package includes optimized photos/videos under `public/media/` and the user-supplied Reha — Vanshh MP3 under `public/audio/`. The public site uses the local audio asset and no YouTube iframe.
 
 ## 5. Implementation choices
 

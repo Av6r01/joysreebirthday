@@ -35,10 +35,10 @@ export function Memories() {
             <span className="photo-caption">{photo.caption || 'একটি পুরোনো মুহূর্ত'} <ArrowUpRight size={14} /></span>
           </motion.button>;
         })}
-      </div> : <div className="empty-gallery"><div className="empty-film"><span>তোমার</span><b>অ্যালবাম</b><span>এখানে</span><i>✳</i></div><div><h3>এই অ্যালবামে ছবিগুলো সাজানো হবে।</h3><p>এই অ্যালবামের জন্য কোনো ছবি রাখা হয়নি।</p></div></div>}
+      </div> : <div className="empty-gallery"><div className="empty-film"><span>তোমার</span><b>অ্যালবাম</b><span>এখানে</span><i>✳</i></div><div><h3>More memories are on the way.</h3><p>Ekhono kono photo add kora hoyni.</p></div></div>}
       <AnimatePresence>
-        {selected && <motion.div className="lightbox" role="dialog" aria-modal="true" aria-label="ছবির বড় দৃশ্য" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelected(null)}>
-          <button type="button" aria-label="ছবি বন্ধ করো" className="lightbox-close" onClick={(event) => { event.stopPropagation(); setSelected(null); }}><X /></button>
+        {selected && <motion.div className="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelected(null)}>
+          <button type="button" aria-label="Close photo preview" className="lightbox-close" onClick={(event) => { event.stopPropagation(); setSelected(null); }}><X /></button>
           {(() => { const photo = gift.photos.find(item => item.id === selected); const src = photo?.src || mediaUrls[selected]; return src ? <motion.img src={src} alt={photo?.alt || photo?.caption} initial={{ scale: 0.92 }} animate={{ scale: 1 }} onClick={(event: MouseEvent<HTMLImageElement>) => event.stopPropagation()} /> : null; })()}
           <span>{gift.photos.find(item => item.id === selected)?.caption}</span>
         </motion.div>}

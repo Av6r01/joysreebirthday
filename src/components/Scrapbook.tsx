@@ -83,9 +83,9 @@ export function Scrapbook() {
     <div className="scrapbook-heading">
       <span className="eyebrow">A LITTLE BOOK OF WISHES · ছয়টি ছোট্ট নোট</span>
       <h2>জন্মদিনের জন্য<br /><em>কিছু কথা</em></h2>
-      <p>প্রতিটি পাতায় বাংলা অনুভূতি, English wishes আর Banglish-এর মিষ্টি ছোঁয়া—একসঙ্গে, সুন্দর করে।</p>
+      <p>Bangla thoughts, English wishes, ar natural Banglish lines — all in one little book.</p>
     </div>
-    <div className="scrapbook-stage" onKeyDown={handleKeyDown} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} tabIndex={0} role="group" aria-roledescription="interactive note book" aria-label={`জন্মদিনের ছয়টি নোট। বর্তমানে ${page + 1} নম্বর নোট। Arrow keys বা swipe করে পাতা বদলাও।`}>
+    <div className="scrapbook-stage" onKeyDown={handleKeyDown} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} tabIndex={0} role="group" aria-roledescription="interactive note book" aria-label={`Six birthday notes. Note ${page + 1} of ${notes.length}. Use arrow keys or swipe to turn the page.`}>
       <div className="book-shadow" />
       <AnimatePresence mode="wait" initial={false} custom={direction}>
         <motion.div
@@ -120,15 +120,15 @@ export function Scrapbook() {
         </motion.div>
       </AnimatePresence>
       <div className="scrapbook-controls">
-        <button type="button" className="book-control-button" onClick={() => goToPage(page - 1, 'previous')} disabled={page === 0} aria-label="আগের নোট / Previous note"><ChevronLeft size={17} /><span>আগের নোট</span><small>Previous</small></button>
+        <button type="button" className="book-control-button" onClick={() => goToPage(page - 1, 'previous')} disabled={page === 0} aria-label="Previous note"><ChevronLeft size={17} /><span>Agey</span><small>Previous</small></button>
         <div className="book-count" aria-live="polite" aria-atomic="true"><strong>{String(page + 1).padStart(2, '0')}</strong><i>/</i><span>{String(notes.length).padStart(2, '0')}</span></div>
-        <button type="button" className="book-control-button" onClick={() => goToPage(page + 1, 'next')} disabled={page >= notes.length - 1} aria-label="পরের নোট / Next note"><span>পরের নোট</span><small>Next</small><ChevronRight size={17} /></button>
+        <button type="button" className="book-control-button" onClick={() => goToPage(page + 1, 'next')} disabled={page >= notes.length - 1} aria-label="Next note"><span>Pore</span><small>Next</small><ChevronRight size={17} /></button>
       </div>
       <div className="scrapbook-progress" role="progressbar" aria-label="Note book progress" aria-valuemin={1} aria-valuemax={notes.length} aria-valuenow={page + 1}><span style={{ width: `${((page + 1) / notes.length) * 100}%` }} /></div>
       <div className="scrapbook-dots" aria-label="Choose a note">
-        {notes.map((item, index) => <button type="button" aria-label={`নোট ${index + 1}: ${item.title}`} aria-current={page === index ? 'step' : undefined} key={`${item.label}-${index}`} className={page === index ? 'active' : ''} onClick={() => goToPage(index, index > page ? 'next' : 'previous')}><span /></button>)}
+        {notes.map((item, index) => <button type="button" aria-label={`Note ${index + 1}: ${item.title}`} aria-current={page === index ? 'step' : undefined} key={`${item.label}-${index}`} className={page === index ? 'active' : ''} onClick={() => goToPage(index, index > page ? 'next' : 'previous')}><span /></button>)}
       </div>
-      <p className="book-keyboard-hint">পাতা উল্টাতে SWIPE করো · Arrow keys ব্যবহার করো · DOTS-এ চাপ দাও</p>
+      <p className="book-keyboard-hint">Swipe kore page change koro · Use arrow keys · Tap the dots</p>
     </div>
     <div className="scrapbook-side-note">প্রতিটি নতুন দিন নিয়ে আসুক নতুন সম্ভাবনা। <span>One page at a time · Notun golpo, notun shopno.</span></div>
   </section>;

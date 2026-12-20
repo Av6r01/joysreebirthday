@@ -27,6 +27,7 @@ Vite যে local URL দেখাবে সেটি browser-এ খোলো, 
 - ৭টি portrait MP4 video এবং silent highlight reel; visitor Play না করলে video শুরু হয় না
 - Timeline, cake interaction, short messages, four visual themes
 - `/album` এবং `/letter` subpages
+- Reha — Vanshh local MP3 soundtrack; YouTube video panel ছাড়া website-এর ভেতরেই compact player
 - Development-only `/edit` local editor
 
 ## ৪. Editor সম্পর্কে
