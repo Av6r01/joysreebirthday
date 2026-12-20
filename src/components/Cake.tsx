@@ -11,6 +11,7 @@ export function Cake() {
   const { gift } = useGift();
   const [blown, setBlown] = useState(false);
   const [micStatus, setMicStatus] = useState<MicStatus>('idle');
+  const [micStarting, setMicStarting] = useState(false);
   const [micMessage, setMicMessage] = useState('');
   const streamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -28,21 +29,26 @@ export function Cake() {
   };
 
   const celebrateWish = () => {
+    void stopMicrophone();
     setBlown(true);
-    confetti({ particleCount: 120, spread: 95, origin: { y: 0.66 }, scalar: 0.85 });
+    confetti({ particleCount: 120, spread: 95, origin: { y: 0.66 }, scalar: 0.85, disableForReducedMotion: true });
   };
 
   const startMicrophone = async () => {
-    if (micStatus === 'listening') { await stopMicrophone(); setMicMessage('Microphone listening stopped.'); return; }
-    if (!navigator.mediaDevices?.getUserMedia || !('AudioContext' in window)) {
+    if (micStarting) return;
+    if (micStatus === 'listening') { await stopMicrophone(); setMicMessage('মাইক্রোফোন শোনা বন্ধ করা হয়েছে।'); return; }
+    const AudioContextConstructor = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !AudioContextConstructor) {
       setMicStatus('unavailable');
-      setMicMessage('Microphone blow detection is not available in this browser. Use the button below instead.');
+      setMicMessage('মাইক্রোফোন ব্যবহারের জন্য HTTPS বা localhost এবং সমর্থিত ব্রাউজার প্রয়োজন। নিচের বোতাম দিয়ে মোমবাতি নেভাতে পারো।');
       return;
     }
+    setMicStarting(true);
+    setMicMessage('মাইক্রোফোনের অনুমতি নেওয়া হচ্ছে…');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
       streamRef.current = stream;
-      const context = new AudioContext();
+      const context = new AudioContextConstructor();
       audioContextRef.current = context;
       await context.resume();
       const analyser = context.createAnalyser();
@@ -52,7 +58,7 @@ export function Cake() {
       const samples = new Uint8Array(analyser.fftSize);
       let loudFrames = 0;
       setMicStatus('listening');
-      setMicMessage('Listening. Blow gently toward your microphone.');
+      setMicMessage('শুনছি। মাইক্রোফোনের দিকে আস্তে ফুঁ দাও।');
       const detect = () => {
         analyser.getByteTimeDomainData(samples);
         let sum = 0;
@@ -61,10 +67,9 @@ export function Cake() {
           sum += centered * centered;
         }
         const rms = Math.sqrt(sum / samples.length);
-        loudFrames = rms > 0.19 ? loudFrames + 1 : Math.max(0, loudFrames - 2);
-        if (loudFrames >= 15) {
-          void stopMicrophone();
-          setMicMessage('Wish sent. Make this year yours.');
+        loudFrames = rms > 0.13 ? loudFrames + 1 : Math.max(0, loudFrames - 2);
+        if (loudFrames >= 10) {
+          setMicMessage('ইচ্ছে পূরণের নতুন বছর হোক।');
           celebrateWish();
           return;
         }
@@ -74,7 +79,9 @@ export function Cake() {
     } catch (error) {
       await stopMicrophone();
       setMicStatus('error');
-      setMicMessage(error instanceof Error && error.name === 'NotAllowedError' ? 'Microphone permission was denied. You can still blow out the candles with the button.' : 'Could not access the microphone. Use the button instead.');
+      setMicMessage(error instanceof Error && error.name === 'NotAllowedError' ? 'মাইক্রোফোন ব্যবহারের অনুমতি পাওয়া যায়নি। চাইলে বোতাম দিয়ে মোমবাতি নেভাতে পারো।' : 'মাইক্রোফোন ব্যবহার করা যাচ্ছে না। নিচের বোতামটি ব্যবহার করো।');
+    } finally {
+      setMicStarting(false);
     }
   };
 
@@ -88,17 +95,17 @@ export function Cake() {
 
   return (
     <section className="cake-section section-pad" id="wish">
-      <SectionTitle kicker="MAKE A WISH" title="One more thing before the party" description="Close your eyes, make a wish, and blow out the candles." />
+      <SectionTitle kicker="একটি ইচ্ছে করো" title="জন্মদিনের কেক" description="চোখ বন্ধ করো, একটি ইচ্ছে করো, তারপর মোমবাতিগুলো নিভিয়ে দাও।" />
       <div className="cake-stage">
         <div className="cake-sparkles" aria-hidden="true">✦　·　✧　·　✳</div>
         <div className="cake-art">
           <div className="cake-candles">{Array.from({ length: Math.min(Math.max(gift.age % 8 || 5, 3), 7) }).map((_, i) => <span className="candle" key={i}><i className={blown ? 'flame is-out' : 'flame'} /></span>)}</div>
-          <div className="cake-top"><span>♡</span><span>♡</span><span>♡</span></div><div className="cake-layer layer-one" /><div className="cake-layer layer-two" /><div className="cake-plate" />
+          <div className="cake-top"><span>✦</span><span>✧</span><span>✦</span></div><div className="cake-layer layer-one" /><div className="cake-layer layer-two" /><div className="cake-plate" />
         </div>
-        <motion.p className="wish-note" key={blown ? 'after' : 'before'} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{blown ? 'May every good thing find its way to you. ♡' : 'Your wish is between you and the universe.'}</motion.p>
-        {blown ? <button className="primary-button wish-button" onClick={resetWish}>Make another wish <span>✧</span></button> : <>
-          <button className="primary-button wish-button" onClick={celebrateWish}>Blow out the candles <span>✧</span></button>
-          <button className="mic-wish-button" onClick={() => void startMicrophone()}>{micStatus === 'listening' ? <MicOff size={15} /> : <Mic size={15} />}{micStatus === 'listening' ? 'Stop microphone' : 'Blow using your microphone'}</button>
+        <motion.p className="wish-note" key={blown ? 'after' : 'before'} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{blown ? 'তোমার নতুন বছর আনন্দে ভরে উঠুক।' : 'চোখ বন্ধ করে একটি সুন্দর ইচ্ছে করো।'}</motion.p>
+        {blown ? <button type="button" className="primary-button wish-button" onClick={resetWish}>আবার একটি ইচ্ছে করো <span>✧</span></button> : <>
+          <button type="button" className="primary-button wish-button" onClick={celebrateWish}>মোমবাতি নিভিয়ে দাও <span>✧</span></button>
+          <button type="button" className="mic-wish-button" onClick={() => void startMicrophone()} disabled={micStarting}>{micStarting ? <Mic size={15} /> : micStatus === 'listening' ? <MicOff size={15} /> : <Mic size={15} />}{micStarting ? 'অনুমতি নেওয়া হচ্ছে…' : micStatus === 'listening' ? 'মাইক্রোফোন বন্ধ করো' : 'মাইক্রোফোনে ফুঁ দাও'}</button>
         </>}
         {micMessage && <p className={`mic-message ${micStatus === 'error' || micStatus === 'unavailable' ? 'is-warning' : ''}`}>{micMessage}</p>}
       </div>

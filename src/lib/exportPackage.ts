@@ -7,21 +7,48 @@ function extension(fileName: string, fallback: string) {
   return match?.[1]?.toLowerCase() ?? fallback;
 }
 
+async function addStaticPublicAsset(zip: JSZip, source: string | undefined, added: Set<string>) {
+  if (!source || !source.startsWith('/media/') || added.has(source)) return;
+  const response = await fetch(source);
+  if (!response.ok) throw new Error(`Could not include media asset: ${source} (HTTP ${response.status})`);
+  const relativePath = source.slice('/media/'.length);
+  zip.file(`media/${relativePath}`, await response.blob());
+  added.add(source);
+}
+
 export async function downloadDeploymentPackage(gift: GiftConfig) {
   const zip = new JSZip();
-  const exported: GiftConfig = { ...gift, photos: gift.photos.map(photo => ({ ...photo })), audioId: undefined, audioSrc: undefined };
+  const exported: GiftConfig = {
+    ...gift,
+    photos: gift.photos.map(photo => ({ ...photo })),
+    videos: gift.videos.map(video => ({ ...video })),
+    audioId: undefined,
+    audioSrc: undefined
+  };
   const mediaFolder = zip.folder('media');
+  const copiedStaticAssets = new Set<string>();
 
   for (const photo of exported.photos) {
+    if (photo.src?.startsWith('/media/')) {
+      await addStaticPublicAsset(zip, photo.src, copiedStaticAssets);
+      continue;
+    }
     if (photo.src) continue;
     const media = await getMedia(photo.id);
-    if (!media) continue;
+    if (!media) throw new Error(`Photo data is missing for ${photo.id}. Export stopped to prevent an incomplete ZIP.`);
     const ext = extension(media.fileName, media.mediaType.split('/')[1] || 'jpg');
     const file = `${photo.id}.${ext}`;
     mediaFolder?.file(file, media.blob);
     photo.src = `/media/${file}`;
     photo.fileName = file;
   }
+
+  for (const video of exported.videos) {
+    await addStaticPublicAsset(zip, video.src, copiedStaticAssets);
+    await addStaticPublicAsset(zip, video.posterSrc, copiedStaticAssets);
+  }
+  await addStaticPublicAsset(zip, exported.highlightReelSrc, copiedStaticAssets);
+  await addStaticPublicAsset(zip, exported.highlightReelPoster, copiedStaticAssets);
 
   if (gift.audioId) {
     const media = await getMedia(gift.audioId);
@@ -32,13 +59,27 @@ export async function downloadDeploymentPackage(gift: GiftConfig) {
       exported.audioSrc = `/media/${file}`;
       exported.musicTitle = gift.musicTitle || media.fileName;
       exported.audioId = undefined;
+    } else {
+      throw new Error('The selected soundtrack is missing from browser storage. Export stopped.');
     }
   } else if (gift.audioSrc) {
     exported.audioSrc = gift.audioSrc;
   }
 
   zip.file('gift-config.json', JSON.stringify(exported, null, 2));
-  zip.file('DEPLOY-INSTRUCTIONS.txt', `BIRTHDAY SURPRISE: DEPLOYMENT PACKAGE\n\n1. Extract this ZIP.\n2. Copy gift-config.json into your project's public/ folder.\n3. Copy the media/ folder into your project's public/ folder.\n4. Keep the same file names and folder paths.\n5. Run npm install, then npm run build.\n6. Deploy the project folder to Vercel.\n\nThe public website reads /gift-config.json and /media/* at runtime.\nDo not upload private photos or music unless you have permission to publish them.\n`);
+  zip.file('DEPLOY-INSTRUCTIONS.txt', `BIRTHDAY SURPRISE: DEPLOYMENT PACKAGE
+
+1. Extract this ZIP.
+2. Copy gift-config.json into your project's public/ folder.
+3. Copy the complete media/ folder into your project's public/ folder.
+4. Keep the same file names and folder paths.
+5. Run npm install, then npm run build.
+6. Deploy the project folder to Vercel or another static host.
+
+The public website reads /gift-config.json and /media/* at runtime.
+This export includes the selected photos, all configured videos and their posters, the highlight reel and its poster, plus any uploaded audio.
+Do not upload private photos or music unless you have permission to publish them.
+`);
   const blob = await zip.generateAsync({ type: 'blob' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');

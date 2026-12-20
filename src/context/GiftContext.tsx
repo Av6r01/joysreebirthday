@@ -3,7 +3,7 @@ import { defaultGift } from '../data/defaultGift';
 import { getMedia, removeMedia, saveMedia } from '../lib/mediaDb';
 import type { GiftConfig, PhotoItem } from '../types';
 
-const CONFIG_KEY = 'birthday-surprise-config-v1';
+const CONFIG_KEY = 'birthday-surprise-config-v3';
 
 type PhotoAddResult = { added: number; skipped: number };
 
@@ -30,8 +30,11 @@ function cleanConfig(value: Partial<GiftConfig> | null): GiftConfig {
     nicknames: Array.isArray(value?.nicknames) ? value.nicknames : defaultGift.nicknames,
     memories: Array.isArray(value?.memories) ? value.memories : defaultGift.memories,
     chatMessages: Array.isArray(value?.chatMessages) ? value.chatMessages : defaultGift.chatMessages,
+    notes: Array.isArray(value?.notes) ? value.notes : defaultGift.notes,
     photos: Array.isArray(value?.photos) ? value.photos : defaultGift.photos,
-    videos: Array.isArray(value?.videos) ? value.videos : defaultGift.videos
+    videos: Array.isArray(value?.videos) ? value.videos : defaultGift.videos,
+    highlightReelSrc: typeof value?.highlightReelSrc === 'string' ? value.highlightReelSrc : defaultGift.highlightReelSrc,
+    highlightReelPoster: typeof value?.highlightReelPoster === 'string' ? value.highlightReelPoster : defaultGift.highlightReelPoster
   };
 }
 
@@ -66,22 +69,38 @@ export function GiftProvider({ children }: { children: ReactNode }) {
     try { localStorage.setItem(CONFIG_KEY, JSON.stringify(gift)); } catch { /* The experience remains usable without local autosave. */ }
   }, [gift, ready]);
 
+  const customPhotoIds = gift.photos
+    .filter(photo => !photo.src)
+    .map(photo => photo.id)
+    .sort()
+    .join('|');
+
   useEffect(() => {
     let alive = true;
     const created: string[] = [];
-    const ids = [...gift.photos.filter(photo => !photo.src).map(photo => photo.id), ...(gift.audioId ? [gift.audioId] : [])];
+    const photoIds = customPhotoIds ? customPhotoIds.split('|') : [];
+    const ids = [...photoIds, ...(gift.audioId ? [gift.audioId] : [])];
+    setMediaUrls({});
     Promise.all(ids.map(async id => {
-      const item = await getMedia(id);
-      if (item) return [id, URL.createObjectURL(item.blob)] as const;
+      try {
+        const item = await getMedia(id);
+        if (item) return { id, blob: item.blob };
+      } catch { /* A missing or unavailable local item should not break the page. */ }
       return null;
     })).then(entries => {
       if (!alive) return;
       const next: Record<string, string> = {};
-      entries.forEach(entry => { if (entry) { next[entry[0]] = entry[1]; created.push(entry[1]); } });
+      entries.forEach(entry => {
+        if (entry) {
+          const url = URL.createObjectURL(entry.blob);
+          created.push(url);
+          next[entry.id] = url;
+        }
+      });
       setMediaUrls(next);
-    }).catch(() => undefined);
+    });
     return () => { alive = false; created.forEach(URL.revokeObjectURL); };
-  }, [gift.photos, gift.audioId]);
+  }, [customPhotoIds, gift.audioId]);
 
   const updateGift = useCallback((patch: Partial<GiftConfig>) => {
     setGift(current => ({ ...current, ...patch }));
@@ -121,9 +140,13 @@ export function GiftProvider({ children }: { children: ReactNode }) {
     if (!file.type.startsWith('audio/')) throw new Error('Choose an audio file.');
     if (file.size > 25 * 1024 * 1024) throw new Error('Audio files must be 25 MB or smaller.');
     const id = `audio-${crypto.randomUUID()}`;
-    if (gift.audioId) await removeMedia(gift.audioId);
+    const previousId = gift.audioId;
     await saveMedia({ id, blob: file, fileName: file.name, mediaType: file.type });
     setGift(current => ({ ...current, audioId: id, audioSrc: undefined, musicTitle: file.name.replace(/\.[^.]+$/, '') }));
+    if (previousId) {
+      try { await removeMedia(previousId); }
+      catch { /* Keep the new audio active; a failed cleanup only leaves an unused old record. */ }
+    }
   }, [gift.audioId]);
 
   const clearAudio = useCallback(async () => {

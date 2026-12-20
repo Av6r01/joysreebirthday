@@ -7,15 +7,16 @@ export interface PhotoItem {
   src?: string;
   mediaType?: string;
   fileName?: string;
+  category?: string;
+  isOptional?: boolean;
 }
 
 export interface VideoItem {
   id: string;
   caption: string;
-  src?: string;
-  poster?: string;
-  mediaType?: string;
-  fileName?: string;
+  alt: string;
+  src: string;
+  posterSrc: string;
 }
 
 export interface GiftConfig {
@@ -25,7 +26,14 @@ export interface GiftConfig {
   eyebrow: string;
   headline: string;
   subtitle: string;
+  openingNote: string;
   intro: string;
+  memoryIntroTitle: string;
+  memoryIntro: string;
+  notes: { label: string; title: string; text: string; sticker: string }[];
+  closingTitle: string;
+  closingText: string;
+  closingSignature: string;
   letterTitle: string;
   letter: string;
   reasons: string[];
@@ -34,7 +42,8 @@ export interface GiftConfig {
   chatMessages: string[];
   photos: PhotoItem[];
   videos: VideoItem[];
-  highlightReelSrc?: string;
+  highlightReelSrc: string;
+  highlightReelPoster: string;
   theme: ThemeId;
   musicTitle: string;
   musicArtist: string;

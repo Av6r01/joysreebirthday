@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { useGift } from '../context/GiftContext';
 import { SubPageNav } from '../components/SubPageNav';
@@ -10,6 +11,6 @@ import { Footer } from '../components/Footer';
 
 export function LetterPage() {
   const { gift, ready } = useGift();
-  if (!ready) return <div className="loading-screen"><span>✳</span><p>Unfolding a little note…</p></div>;
-  return <div className={`app-shell theme-${gift.theme}`}><SubPageNav /><main className="subpage-main"><div className="subpage-intro"><span className="eyebrow">A PRIVATE LITTLE CORNER</span><h1>Words, wishes<br /><em>and good things.</em></h1><p>A few things we wanted to say today.</p></div><Letter /><VipPass /><Chat /><Cake /></main><div className="subpage-return"><Link to="/"><ArrowLeft size={15} /> Return to the birthday page</Link></div><Footer /></div>;
+  if (!ready) return <div className="loading-screen"><span>✳</span><p>চিঠি খোলা হচ্ছে…</p></div>;
+  return <div className={`app-shell theme-${gift.theme}`}><SubPageNav /><main className="subpage-main"><motion.div className="subpage-intro" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}><span className="eyebrow">জন্মদিনের চিঠি</span><h1>জন্মদিনের শুভেচ্ছা<br /><em>ও কয়েকটি কথা।</em></h1><p>জন্মদিনের জন্য লেখা কয়েকটি কথা।</p></motion.div><Letter /><VipPass /><Chat /><Cake /></main><div className="subpage-return"><Link to="/"><ArrowLeft size={15} /> জন্মদিনের পাতায় ফিরে যাও</Link></div><Footer /></div>;
 }
