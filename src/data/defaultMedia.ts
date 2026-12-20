@@ -1,0 +1,40 @@
+import type { PhotoItem, VideoItem } from '../types';
+
+export const defaultPhotos: PhotoItem[] = [
+  { id: 'photo-22', caption: 'স্মৃতির ছবি', alt: 'blue floral outfit-এ outdoor full portrait; মুখ পরিষ্কার', src: '/media/photos/22_Snapchat-563716748_Original.webp', mediaType: 'image/webp' },
+  { id: 'photo-05', caption: 'স্মৃতির ছবি', alt: 'চশমাসহ orange patterned top portrait', src: '/media/photos/05_IMG-20250518-WA0023.webp', mediaType: 'image/webp' },
+  { id: 'photo-13', caption: 'স্মৃতির ছবি', alt: 'চশমাসহ grey-green outfit selfie', src: '/media/photos/13_IMG-20250518-WA0054.webp', mediaType: 'image/webp' },
+  { id: 'photo-19', caption: 'স্মৃতির ছবি', alt: 'braided hair ও white top close portrait', src: '/media/photos/19_Snapchat-1691697613.webp', mediaType: 'image/webp' },
+  { id: 'photo-16', caption: 'স্মৃতির ছবি', alt: 'চশমাসহ close portrait', src: '/media/photos/16_IMG-20250518-WA0085.webp', mediaType: 'image/webp' },
+  { id: 'photo-10', caption: 'স্মৃতির ছবি', alt: 'চশমাসহ close portrait', src: '/media/photos/10_IMG-20250518-WA0043.webp', mediaType: 'image/webp' },
+  { id: 'photo-08', caption: 'স্মৃতির ছবি', alt: 'ছাদের background-এ teal outfit portrait', src: '/media/photos/08_IMG-20250518-WA0034.webp', mediaType: 'image/webp' },
+  { id: 'photo-11', caption: 'স্মৃতির ছবি', alt: 'লাল outfit-এ rooftop side pose', src: '/media/photos/11_IMG-20250518-WA0048.webp', mediaType: 'image/webp' },
+  { id: 'photo-20', caption: 'স্মৃতির ছবি', alt: 'blue floral outfit-এ outdoor pose; হাত মুখের কাছে', src: '/media/photos/20_Snapchat-189840934_Original.webp', mediaType: 'image/webp' },
+  { id: 'photo-21', caption: 'স্মৃতির ছবি', alt: 'blue floral outfit-এ outdoor pose; হাত কপালে', src: '/media/photos/21_Snapchat-191319890_Original.webp', mediaType: 'image/webp' },
+  { id: 'photo-23', caption: 'স্মৃতির ছবি', alt: 'blue floral outfit-এ side pose', src: '/media/photos/23_Snapchat-605851350_Original.webp', mediaType: 'image/webp' },
+  { id: 'photo-26', caption: 'স্মৃতির ছবি', alt: 'blue floral outfit-এ outdoor portrait', src: '/media/photos/26_Snapchat-897252072_Original.webp', mediaType: 'image/webp' },
+  { id: 'photo-17', caption: 'স্মৃতির ছবি', alt: 'বাইরের আলোতে purple outfit portrait; হাত কপালের কাছে', src: '/media/photos/17_Snapchat-161713539_Original.webp', mediaType: 'image/webp' },
+  { id: 'photo-09', caption: 'স্মৃতির ছবি', alt: 'indoor close-up selfie, হালকা হাসি', src: '/media/photos/09_IMG-20250518-WA0038.webp', mediaType: 'image/webp' },
+  { id: 'photo-15', caption: 'স্মৃতির ছবি', alt: 'mirror selfie; phone মুখের অংশ ঢেকেছে', src: '/media/photos/15_IMG-20250518-WA0082.webp', mediaType: 'image/webp' },
+  { id: 'photo-07', caption: 'স্মৃতির ছবি', alt: 'ছাদের/উঁচু জায়গার outdoor side pose', src: '/media/photos/07_IMG-20250518-WA0031.webp', mediaType: 'image/webp' },
+  { id: 'photo-03', caption: 'স্মৃতির ছবি', alt: 'গাছঘেরা পথের পেছন-দিকের portrait', src: '/media/photos/03_IMG-20250518-WA0020.webp', mediaType: 'image/webp' },
+  { id: 'photo-02', caption: 'স্মৃতির ছবি', alt: 'বাইরের পথে দাঁড়ানো, পেছন-দিকের pose', src: '/media/photos/02_IMG-20250518-WA0009.webp', mediaType: 'image/webp' },
+  { id: 'photo-01', caption: 'স্মৃতির ছবি', alt: 'বাইরের পথের পেছন-দিকের candid ছবি', src: '/media/photos/01_IMG-20250518-WA0008.webp', mediaType: 'image/webp' },
+  { id: 'photo-04', caption: 'স্মৃতির ছবি', alt: 'চশমা মাথায়, close-up; শাল/হাত মুখের অংশ ঢেকেছে', src: '/media/photos/04_IMG-20250518-WA0021.webp', mediaType: 'image/webp' },
+  { id: 'photo-06', caption: 'স্মৃতির ছবি', alt: 'খুব close crop, কিছুটা motion blur', src: '/media/photos/06_IMG-20250518-WA0025.webp', mediaType: 'image/webp' },
+  { id: 'photo-12', caption: 'স্মৃতির ছবি', alt: 'motion-blurred close-up selfie', src: '/media/photos/12_IMG-20250518-WA0050.webp', mediaType: 'image/webp' },
+  { id: 'photo-14', caption: 'স্মৃতির ছবি', alt: 'হাত মুখের কাছে, dark outfit portrait', src: '/media/photos/14_IMG-20250518-WA0076.webp', mediaType: 'image/webp' },
+  { id: 'photo-18', caption: 'স্মৃতির ছবি', alt: 'খুব close, শুয়ে থাকা অবস্থার portrait', src: '/media/photos/18_Snapchat-1641670207_Original.webp', mediaType: 'image/webp' },
+  { id: 'photo-24', caption: 'স্মৃতির ছবি', alt: 'low-resolution blurred close-up', src: '/media/photos/24_Snapchat-841132063.webp', mediaType: 'image/webp' },
+  { id: 'photo-25', caption: 'স্মৃতির ছবি', alt: 'low-resolution, খুব close crop', src: '/media/photos/25_Snapchat-87592754.webp', mediaType: 'image/webp' },
+];
+
+export const defaultVideos: VideoItem[] = [
+  { id: 'video-04', caption: 'একটি সুন্দর মুহূর্ত', src: '/media/videos/video-04_Snapchat-436186399.mp4', poster: '/media/videos/posters/video-04_poster.jpg' },
+  { id: 'video-01', caption: 'কিছুটা অন্যরকম', src: '/media/videos/video-01_Snapchat-1139145450.mp4', poster: '/media/videos/posters/video-01_poster.jpg' },
+  { id: 'video-03', caption: 'একটি portrait memory', src: '/media/videos/video-03_Snapchat-24966571.mp4', poster: '/media/videos/posters/video-03_poster.jpg' },
+  { id: 'video-06', caption: 'একটি সুন্দর মুহূর্ত', src: '/media/videos/video-06_Snapchat-634748477.mp4', poster: '/media/videos/posters/video-06_poster.jpg' },
+  { id: 'video-07', caption: 'কিছুটা অন্যরকম', src: '/media/videos/video-07_Snapchat-789792299.mp4', poster: '/media/videos/posters/video-07_poster.jpg' },
+  { id: 'video-05', caption: 'একটি portrait memory', src: '/media/videos/video-05_Snapchat-50196365.mp4', poster: '/media/videos/posters/video-05_poster.jpg' },
+  { id: 'video-02', caption: 'একটি সুন্দর মুহূর্ত', src: '/media/videos/video-02_Snapchat-122566632.mp4', poster: '/media/videos/posters/video-02_poster.jpg' },
+];
