@@ -7,7 +7,6 @@ import { Timeline } from '../components/Timeline';
 import { Letter } from '../components/Letter';
 import { Cake } from '../components/Cake';
 import { Chat } from '../components/Chat';
-import { MusicPlayer } from '../components/MusicPlayer';
 import { Footer } from '../components/Footer';
 import { CurtainIntro } from '../components/CurtainIntro';
 import { PhotoWall } from '../components/PhotoWall';
@@ -41,7 +40,6 @@ export function Experience() {
         <Chat />
       </main>
       <Footer />
-      <MusicPlayer />
     </div>
   );
 }

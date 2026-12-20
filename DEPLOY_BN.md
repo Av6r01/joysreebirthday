@@ -64,3 +64,8 @@ npm run preview
 এই packaging pass-এ npm registry/network timeout হওয়ায় এখানে clean dependency install এবং production build সম্পন্ন করা যায়নি। তাই ZIP structure, source-to-media paths, deploy configuration এবং archive integrity যাচাই করা হয়েছে; Vercel build সফল হয়েছে বলে দাবি করা হচ্ছে না। প্রথম network-enabled machine বা Vercel build-এ `npm ci` ও `npm run build` সফল হওয়া আবশ্যক।
 
 `/edit` route development-only; production recipient-facing website-এ editor route ইচ্ছাকৃতভাবে প্রকাশ করা হয় না।
+
+
+### YouTube soundtrack and autoplay
+
+The supplied YouTube soundtrack loads automatically when the recipient-facing birthday experience is ready. It requests muted autoplay first. The first tap/click/key interaction outside the music widget asks the player to enable sound, and the speaker button provides a manual sound control. Play/Pause is available in the floating player. If the browser blocks muted autoplay too, press Play. Audible autoplay cannot be forced before a user gesture by website code. See `MUSIC_UPDATE_BN.md` and `AUTOPLAY_BN.md`.

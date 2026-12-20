@@ -41,3 +41,6 @@ For complete GitHub/Vercel steps, read [DEPLOY_BN.md](./DEPLOY_BN.md). For Windo
 ## QA honesty
 
 Source and media-path checks, 34 image-integrity checks, and full decode checks for all 8 MP4 files passed. npm registry access timed out in the build environment, so a clean `npm ci`, full TypeScript build, Vite production build, and real-browser visual test could not be completed there. Do not treat this package as a prebuilt `dist` website. Vercel will build it after the source is pushed to the connected GitHub repository.
+
+
+**Music:** The YouTube soundtrack loads automatically and requests muted autoplay. The first tap/click/key interaction outside the player asks to enable sound; the speaker icon can also turn sound on/off. Browser restrictions may still require a Play press.

@@ -24,7 +24,7 @@ Required quality:
 - Every visible control must work.
 - Keep all page content data-driven and editable through /edit.
 - Do not break the media export workflow.
-- Avoid autoplay with sound. Start audio only after a visitor presses Play.
+- Keep the supplied YouTube soundtrack on muted autoplay when the experience loads. On the visitor’s first page interaction, request unmute; always keep a visible speaker and Play/Pause fallback. Never try to bypass browser autoplay restrictions.
 - Support keyboard focus, semantic buttons/links, image alt text and prefers-reduced-motion.
 - Avoid excessive particle effects, scroll hijacking, flashing and long blocking intros.
 - Use responsive layouts for 320px mobile screens through large desktop.
@@ -56,7 +56,7 @@ Act as a release engineer. Audit this Birthday Surprise Studio before Vercel dep
 - The correct recipient name and pronouns appear everywhere.
 - All text is personal and not placeholder content.
 - Every photo is the intended photo, cropped correctly and permission-cleared.
-- No audio begins before user interaction.
+- The soundtrack may start muted automatically; audible playback begins only after a visitor gesture enables sound.
 - The site looks correct at 320px, 390px, 768px and desktop widths.
 - `/edit` is not linked prominently on the recipient-facing page unless you intend recipients to see it. Remove the nav edit link before a public surprise if needed.
 - The exported `gift-config.json` and `media/` files are copied into `public/` before the final build.

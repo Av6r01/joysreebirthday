@@ -30,3 +30,15 @@ npm run build
 ```
 
 Vercel settings: Framework `Vite`, Install `npm ci`, Build `npm run build`, Output `dist`, Root `./`।
+
+
+## YouTube soundtrack and autoplay
+- Supplied video ID is configured as the default soundtrack: `x5jfluo1_Yc`.
+- The iframe is mounted automatically when the recipient-facing experience is ready and requests muted autoplay.
+- First page interaction outside the music widget asks the player to unmute; a dedicated speaker button is also available.
+- Play/Pause commands are wired to the iframe; closing the player pauses playback.
+- Direct YouTube link remains available if embedding is disabled or unavailable.
+- This is best-effort autoplay. Browser autoplay settings can still block playback, and audible playback cannot be forced before user interaction.
+
+## Verification limit
+The modified TSX source was syntax-transpiled and the archive/media paths were checked. A dependency-backed `npm run typecheck`, Vite production build and live YouTube/browser playback test were not completed because dependencies are not installed and the environment's npm network access was unavailable.

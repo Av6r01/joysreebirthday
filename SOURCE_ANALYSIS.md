@@ -90,7 +90,7 @@ The new implementation combines the strongest patterns from the repo and both li
 - The nested exported HTML contains Next.js streamed payloads and hashed bundles rather than the original source components.
 - Live browser observations represent the inspected state and viewport; they do not prove every hidden state or every control path works perfectly.
 
-For those reasons, the new starter does not bundle the reference photos or music. It expects the site owner to upload their own permitted media through the editor.
+This paragraph records the limitations of the historical reference archive, not the final deployment package. The current web-ready package includes the selected optimized site photos/videos under `public/media/` and uses the site owner-supplied YouTube soundtrack URL. It does not rehost or bundle a copyrighted copy of the YouTube song.
 
 ## 5. Implementation choices
 

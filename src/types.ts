@@ -47,6 +47,7 @@ export interface GiftConfig {
   theme: ThemeId;
   musicTitle: string;
   musicArtist: string;
+  youtubeUrl?: string;
   audioId?: string;
   audioSrc?: string;
 }

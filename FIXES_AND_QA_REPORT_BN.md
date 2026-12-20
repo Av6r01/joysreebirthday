@@ -65,3 +65,12 @@ npm run preview
 ```
 
 এরপর `/`, `/album` এবং `/letter` desktop ও mobile browser-এ পরীক্ষা করতে হবে। `/edit` শুধু development mode-এ available; production build-এ এটি ইচ্ছাকৃতভাবে বন্ধ। এই ZIP পরিবর্তন করে তৈরি করা হয়েছে, GitHub repository বা Vercel deployment নিজে থেকে পরিবর্তন করা হয়নি।
+
+
+## সর্বশেষ music autoplay update
+
+- User-supplied YouTube video `x5jfluo1_Yc` experience page প্রস্তুত হলেই iframe-এ load হয়।
+- `autoplay=1&mute=1` দিয়ে muted autoplay চেষ্টা করা হয়; প্রথম tap/click/key interaction বাইরে হলে unmute command পাঠানো হয়।
+- Fixed player-এর speaker, Play/Pause, close এবং direct YouTube fallback control রয়েছে।
+- Browser-এর autoplay policy bypass করা হয় না। Audible autoplay user gesture-এর আগে সব browser-এ guarantee করা যায় না।
+- সর্বশেষ pass-এ ৩১টি TS/TSX file TypeScript transpile syntax check-এ ০ error, CSS parse-এ ০ error, ৩৪ image integrity check ও ৮ MP4 decode check passed। পূর্ণ typecheck/Vite production build/live playback এখনো network/dependency ও browser test ছাড়া unverified।

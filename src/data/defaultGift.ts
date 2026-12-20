@@ -70,6 +70,7 @@ export const defaultGift: GiftConfig = {
   highlightReelSrc: defaultHighlightReelSrc,
   highlightReelPoster: defaultHighlightReelPoster,
   theme: 'rose',
-  musicTitle: 'ঐচ্ছিক জন্মদিনের সুর',
-  musicArtist: 'নিজের অনুমোদিত অডিও যোগ করো'
+  musicTitle: 'তোমার জন্য একটি গান',
+  musicArtist: 'YouTube soundtrack',
+  youtubeUrl: 'https://youtu.be/x5jfluo1_Yc?si=a7jp0mA2hnewaW_X'
 };
