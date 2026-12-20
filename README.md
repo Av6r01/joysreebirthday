@@ -15,6 +15,9 @@ Local URL সাধারণত `http://localhost:5173/`।
 
 ## Website content
 
+- Fixed birthday age: 17 years. Existing saved 16-year-old copy is migrated to 17 when the site opens.
+- Six interactive scrapbook notes with Bangla, English and Banglish, working next/previous controls, page dots, keyboard paging and mobile swipe.
+
 - Bengali birthday greeting, opening note, full letter and timeline.
 - ২৬টি optimized WebP photo.
 - ৭টি H.264 MP4 portrait video, ৭টি poster এবং ১টি silent highlight reel.

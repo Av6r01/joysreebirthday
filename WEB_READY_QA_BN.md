@@ -1,14 +1,32 @@
-# Web-ready package QA
+# Joyshree Birthday Studio · Web-ready QA report
 
-- Base: repaired application source and optimized media from the second handoff workflow.
-- Project files are at archive root for direct GitHub repository replacement.
-- Static media placed under `public/media/` and paths retained as `/media/...`.
-- Optimized public media: 26 WebP photos, 7 MP4 clips, 7 posters, 1 MP4 highlight reel, 1 highlight-reel preview image.
-- `src/vite-env.d.ts` added for Vite's `import.meta.env` TypeScript declarations.
-- Vercel install/build/output settings made explicit in `vercel.json`.
-- Node 22 pinned through `.nvmrc`.
-- No raw originals, storyboard frames, contact sheets, `node_modules`, or stale duplicate legacy media folders are included in this deploy-focused archive.
+## এই আপডেটে সংশোধিত বিষয়
 
-## Not claimed as completed
+- জন্মদিনের বয়স সব default display ও copy-তে ১৭ বছর করা হয়েছে।
+- আগে browser-এর localStorage বা `gift-config.json`-এ ১৬ বছর save থাকলেও config load করার সময় age ১৭-তে migrate হবে। বাংলা, English, Sweet 16 এবং Banglish বয়স-লেখার পরিচিত variant-ও migration-এ ঠিক করা হয়।
+- Story, Hero reveal, VIP Pass এবং birthday chat-এর বয়স একই `gift.age` value থেকে আসে।
+- Notes/Scrapbook-এর বাংলা, English ও Banglish copy আলাদা language label-সহ দেখানো হয়।
+- Next/Previous, six note dots, keyboard arrow/PageUp/PageDown/Home/End এবং mobile swipe navigation রাখা হয়েছে।
+- Page number, progress bar ও current note accessible live state-এ update হয়।
+- Book shadow-কে pointer-event থেকে বাদ দিয়ে navigation controls-কে উপরের clickable layer-এ তোলা হয়েছে।
+- Page ও direction এক state-এ রাখা হয়েছে, যাতে rapid interaction-এর সময় state mismatch না হয়।
+- Desktop spread ও mobile stacked layout-এর জন্য note typography/spacing আলাদা করে fine-tune করা হয়েছে।
 
-A clean npm install, TypeScript typecheck, Vite production build, and real-browser QA were not completed in this environment because npm registry access timed out. The deploy package therefore has not been represented as a prebuilt `dist/` static site. Vercel will install the locked dependencies and run the build after the repository is pushed.
+## এই প্যাকেজে করা যাচাই
+
+- `defaultGift.age` = 17 এবং source-এর birthday copy-তে পুরোনো ১৬তম/Sweet 16 text নেই; migration pattern ইচ্ছাকৃতভাবে code-এ আছে।
+- Notes data-তে ৬টি entry আছে; প্রতিটিতে বাংলা, English ও Banglish text আছে।
+- Previous/Next button-এ disabled boundary logic আছে; dots note index-এ navigate করে।
+- Local media reference-এর path `public/`-এর সঙ্গে মিলিয়ে যাচাই করা হয়েছে।
+
+## Build verification limitation
+
+এই execution environment-এ `npm ci` timeout করেছে এবং dependency folders অসম্পূর্ণ ছিল। তাই TypeScript build ও Vite production build-কে পাস হয়েছে বলা হচ্ছে না। Local/CI environment-এ চালাও:
+
+```bash
+npm ci
+npm run typecheck
+npm run build
+```
+
+Vercel settings: Framework `Vite`, Install `npm ci`, Build `npm run build`, Output `dist`, Root `./`।

@@ -5,6 +5,28 @@ import type { GiftConfig, PhotoItem } from '../types';
 
 const CONFIG_KEY = 'birthday-surprise-config-v3';
 
+function upgradeSeventeenthBirthdayCopy(value: string): string {
+  return value
+    .replace(/\bsweet[-\s]+sixteen\b/gi, 'Sweet Seventeen')
+    .replace(/\bsixteenth\b/gi, 'seventeenth')
+    .replace(/\bsixteen[- ]year[- ]old\b/gi, 'seventeen-year-old')
+    .replace(/\b(sixteen)(?=\s*(?:years?|year-old|birthday|th))\b/gi, 'seventeen')
+    .replace(/sweet\s*-?\s*16\b/gi, 'Sweet 17')
+    .replace(/\b16th\b/gi, '17th')
+    .replace(/\b16[- ]year[- ]old\b/gi, '17-year-old')
+    .replace(/\b16\s*years?\s*old\b/gi, '17 years old')
+    .replace(/\b16\s*(years?|yrs?\.?)\b/gi, '17 years')
+    .replace(/\b16\s*(bochhor|bochor|bosor)\b/gi, '17 bochor')
+    .replace(/\bsholo\s+(bochhor|bochor|bosor|tomo|tom)\b/gi, 'shatero $1')
+    .replace(/\b16\s*(?:tomo|tom|tho)\b/gi, '17 tomo')
+    .replace(/\b16\b/g, '17')
+    .replace(/শুভ\s*১৬তম/g, 'শুভ ১৭তম')
+    .replace(/১৬তম/g, '১৭তম')
+    .replace(/ষোলোতম|ষোলতম/g, 'সতেরোতম')
+    .replace(/ষোলো\s*বছর|ষোল\s*বছর/g, 'সতেরো বছর')
+    .replace(/১৬\s*বছর/g, '১৭ বছর');
+}
+
 type PhotoAddResult = { added: number; skipped: number };
 
 type GiftContextValue = {
@@ -23,18 +45,58 @@ type GiftContextValue = {
 const GiftContext = createContext<GiftContextValue | null>(null);
 
 function cleanConfig(value: Partial<GiftConfig> | null): GiftConfig {
+  const source = value ?? {};
+  const copy = (item: unknown, fallback: string) => upgradeSeventeenthBirthdayCopy(typeof item === 'string' ? item : fallback);
+  const notes = Array.isArray(source.notes) && source.notes.length > 0 ? source.notes.map((note, index) => {
+    const fallback = defaultGift.notes[index % defaultGift.notes.length];
+    return {
+      ...fallback,
+      ...note,
+      label: copy(note?.label, fallback.label),
+      title: copy(note?.title, fallback.title),
+      text: copy(note?.text, fallback.text),
+      english: copy(note?.english, fallback.english ?? ''),
+      banglish: copy(note?.banglish, fallback.banglish ?? '')
+    };
+  }) : defaultGift.notes;
+  const memories = Array.isArray(source.memories) && source.memories.length > 0 ? source.memories.map((memory, index) => {
+    const fallback = defaultGift.memories[index % defaultGift.memories.length];
+    return {
+      ...fallback,
+      ...memory,
+      year: copy(memory?.year, fallback.year),
+      title: copy(memory?.title, fallback.title),
+      text: copy(memory?.text, fallback.text)
+    };
+  }) : defaultGift.memories;
+
   return {
     ...defaultGift,
-    ...(value ?? {}),
-    reasons: Array.isArray(value?.reasons) ? value.reasons : defaultGift.reasons,
-    nicknames: Array.isArray(value?.nicknames) ? value.nicknames : defaultGift.nicknames,
-    memories: Array.isArray(value?.memories) ? value.memories : defaultGift.memories,
-    chatMessages: Array.isArray(value?.chatMessages) ? value.chatMessages : defaultGift.chatMessages,
-    notes: Array.isArray(value?.notes) ? value.notes : defaultGift.notes,
-    photos: Array.isArray(value?.photos) ? value.photos : defaultGift.photos,
-    videos: Array.isArray(value?.videos) ? value.videos : defaultGift.videos,
-    highlightReelSrc: typeof value?.highlightReelSrc === 'string' ? value.highlightReelSrc : defaultGift.highlightReelSrc,
-    highlightReelPoster: typeof value?.highlightReelPoster === 'string' ? value.highlightReelPoster : defaultGift.highlightReelPoster
+    ...source,
+    age: 17,
+    eyebrow: copy(source.eyebrow, defaultGift.eyebrow),
+    headline: copy(source.headline, defaultGift.headline),
+    subtitle: copy(source.subtitle, defaultGift.subtitle),
+    openingNote: copy(source.openingNote, defaultGift.openingNote),
+    intro: copy(source.intro, defaultGift.intro),
+    memoryIntroTitle: copy(source.memoryIntroTitle, defaultGift.memoryIntroTitle),
+    memoryIntro: copy(source.memoryIntro, defaultGift.memoryIntro),
+    letterTitle: copy(source.letterTitle, defaultGift.letterTitle),
+    letter: copy(source.letter, defaultGift.letter),
+    closingTitle: copy(source.closingTitle, defaultGift.closingTitle),
+    closingText: copy(source.closingText, defaultGift.closingText),
+    closingSignature: copy(source.closingSignature, defaultGift.closingSignature),
+    musicTitle: copy(source.musicTitle, defaultGift.musicTitle),
+    musicArtist: copy(source.musicArtist, defaultGift.musicArtist),
+    reasons: Array.isArray(source.reasons) ? source.reasons.map((item, index) => copy(item, defaultGift.reasons[index % defaultGift.reasons.length])) : defaultGift.reasons,
+    nicknames: Array.isArray(source.nicknames) ? source.nicknames.map((item, index) => copy(item, defaultGift.nicknames[index % defaultGift.nicknames.length])) : defaultGift.nicknames,
+    chatMessages: Array.isArray(source.chatMessages) ? source.chatMessages.map((item, index) => copy(item, defaultGift.chatMessages[index % defaultGift.chatMessages.length])) : defaultGift.chatMessages,
+    memories,
+    notes,
+    photos: Array.isArray(source.photos) ? source.photos : defaultGift.photos,
+    videos: Array.isArray(source.videos) ? source.videos : defaultGift.videos,
+    highlightReelSrc: typeof source.highlightReelSrc === 'string' ? source.highlightReelSrc : defaultGift.highlightReelSrc,
+    highlightReelPoster: typeof source.highlightReelPoster === 'string' ? source.highlightReelPoster : defaultGift.highlightReelPoster
   };
 }
 

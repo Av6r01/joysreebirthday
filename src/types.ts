@@ -30,7 +30,7 @@ export interface GiftConfig {
   intro: string;
   memoryIntroTitle: string;
   memoryIntro: string;
-  notes: { label: string; title: string; text: string; sticker: string }[];
+  notes: { label: string; title: string; text: string; sticker: string; english?: string; banglish?: string }[];
   closingTitle: string;
   closingText: string;
   closingSignature: string;
